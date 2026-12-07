@@ -679,6 +679,18 @@ def slim(r):
         dates = sorted(d['scanned'] for d in r.get('docs') or [] if d.get('scanned'))
         e['lib'] = {'lat': r['lat'], 'lon': r['lon'], 'apn': r.get('apn'), 'firstDoc': dates[0] if dates else None}
         if r.get('addr'): e['lib']['addr'] = r['addr']   # parcel situs address (the app shows it as the permit's Address)
+        # Placement source for library-only pins (js/countywcr.js libRecord): locSource / llAccuracy becomes
+        # the popup "Loc. accuracy" line; locNote is an optional extra note; approxLoc marks the pin approximate.
+        if r.get('llAccuracy'): e['lib']['llAccuracy'] = r['llAccuracy']
+        if r.get('locSource'): e['lib']['locSource'] = r['locSource']
+        if r.get('locNote'): e['lib']['locNote'] = r['locNote']
+        src = ' '.join(str(r.get(k) or '') for k in ('llAccuracy', 'locSource', 'locNote'))
+        if r.get('approxLoc') is True or r.get('approx') is True:
+            e['lib']['approxLoc'] = True
+        elif r.get('approxLoc') is False or r.get('approx') is False:
+            pass
+        elif re.search(r'approx', src, re.I):
+            e['lib']['approxLoc'] = True
     return e
 
 

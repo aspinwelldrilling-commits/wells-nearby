@@ -273,7 +273,7 @@
       if (known.has(pid)) continue;
       const first = ds.map((d) => (d.r_creation_date || '').slice(0, 10)).filter(Boolean).sort()[0];
       const lib = CW.index && CW.index[pid] && CW.index[pid].lib;   // cached library permit: its parcel situs address
-      const w = CW.libRecord(pid, cLat, cLon, apn, first, { lat, lon }, (lib && (lib.address || lib.addr)) || p.address || '');
+      const w = CW.libRecord(pid, cLat, cLon, apn, first, { lat, lon }, (lib && (lib.address || lib.addr)) || p.address || '', lib);
       state.countyRecs.push(w); known.set(pid, w); added.push(pid);
     }
     // layer permits filed on this APN too (GIS Parcel_No is XXX-XXX-XX-XX)
@@ -371,7 +371,8 @@
     const label = ws.length > 1 ? ws.length : '';
     const nRed = ws.filter((w) => w.wcrFlag === 'read').length, nPend = ws.filter(isPending).length;
     // Fluorescent red = at least one report here must be read by hand (all red if every record needs it).
-    const cls = (nRed === ws.length ? ' pin-red' : nRed ? ' pin-somered' : nPend === ws.length ? ' pin-pending' : '') + (ws.some((w) => w.libDestr) ? ' pin-destr' : '');
+    const cls = (nRed === ws.length ? ' pin-red' : nRed ? ' pin-somered' : nPend === ws.length ? ' pin-pending' : '')
+      + (ws.some((w) => w.libDestr) ? ' pin-destr' : '') + (ws.some((w) => w.approxLoc) ? ' pin-approx' : '');
     const bg = nRed === ws.length ? C.countyWcr.needsReadColor : color;
     return L.divIcon({ className: '', html: `<div class="well-pin pin-${g}${cls}" style="width:${size}px;height:${size}px;background:${bg}">${label}</div>`, iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
   }
@@ -407,6 +408,21 @@
   }
 
   const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`;
+  // Approximate distance wording: section-level (DWR TRS / centroid) keeps the old ±0.7 mi note;
+  // other approxLoc records (library-only owner-name parcels, etc.) just say "approximate".
+  function distText(w, detail) {
+    if (w.distanceMi == null) return '—';
+    if (!w.approxLoc) return fmt(w.distanceMi, 2) + ' mi';
+    const section = /centroid|section/i.test(w.llAccuracy || '') || /trs/i.test(w.llMethod || '');
+    const why = section ? (detail ? 'approximate: section-level location, ±~0.7 mi' : 'approximate: section-level location') : 'approximate';
+    const body = `≈${fmt(w.distanceMi, 1)} mi (${why})`;
+    return detail && section ? `≈${fmt(w.distanceMi, 1)} mi <b>(${why})</b>` : body;
+  }
+  function locRows(w) {
+    return row('Loc. accuracy', esc(w.llAccuracy || 'not recorded'))
+      + (w.locNote && w.locNote !== w.llAccuracy ? row('Location note', esc(w.locNote)) : '');
+  }
+
 
   function countyRows(c) {
     return [
@@ -434,7 +450,7 @@
       const mt = w.matches.length ? `<div class="dup">${esc(w.matchLabel)} same well as state ${esc(w.wcr)} — ${esc(w.matches[0].reason)}. Log values below are from that WCR.</div>` : '<div class="dup none">No matching state WCR found — permit record only.</div>';
       const pdf = w.pdfUrl ? ` · <a href="${esc(w.pdfUrl)}" target="_blank" rel="noopener">WCR PDF</a>` : '';
       const hasLog = w.matches.length || w.depthFt != null || w.gpm != null || w.swlFt != null || w.methodKey !== 'nolog';
-      return `${src}<b>${esc(w.permit || 'No permit #')}</b>${pdf}${destrNote(w)}${wcrBlock(w)}${mt}<table>${countyRows(w)}${hasLog ? rowsLog.join('') : ''}${row('Distance', w.approxLoc ? `≈${fmt(w.distanceMi, 1)} mi (approximate: section-level location)` : fmt(w.distanceMi, 2) + ' mi')}${row('Loc. accuracy', esc(w.llAccuracy))}</table>${(window.WellsSdOswcr && w.permit) ? window.WellsSdOswcr.countyLinkHtml(w.permit) : ''}${docsBlock(w)}`;
+      return `${src}<b>${esc(w.permit || 'No permit #')}</b>${pdf}${destrNote(w)}${wcrBlock(w)}${mt}<table>${countyRows(w)}${hasLog ? rowsLog.join('') : ''}${row('Distance', distText(w))}${locRows(w)}</table>${(window.WellsSdOswcr && w.permit) ? window.WellsSdOswcr.countyLinkHtml(w.permit) : ''}${docsBlock(w)}`;
     }
     const rows = rowsLog.concat([
       row('Date', w.dateStr),
@@ -447,8 +463,8 @@
         if (pc) return [row('Parcel', `${esc(pc.apn)}<br>${pc.address ? esc(pc.address) : '<i>no address on file</i>'}`)];
         const cc = w.group === 'both' ? w.county : (w.match && w.match.county), ca = cc && (cc.address || cc.addr);   // merged County permit's parcel
         return ca ? [row('Parcel', `${cc.apn ? esc(cc.apn) + '<br>' : ''}${esc(ca)}`)] : []; })(),
-      row('Distance', w.distanceMi == null ? '—' : w.approxLoc ? `≈${fmt(w.distanceMi, 1)} mi <b>(approximate: section-level location, ±~0.7 mi)</b>` : fmt(w.distanceMi, 2) + ' mi'),
-      row('Loc. accuracy', esc(w.llAccuracy || 'not recorded')),
+      row('Distance', distText(w, true)),
+      locRows(w),
     ]);
     const pdf = w.pdfUrl ? ` · <a href="${esc(w.pdfUrl)}" target="_blank" rel="noopener">WCR PDF</a>` : '';
     const c = w.group === 'both' ? w.county : (w.match && w.match.county);
@@ -591,7 +607,7 @@
     if (s.total === 0) {
       const allUses = $('optAllUses').checked, destroyed = $('optDestroyed').checked;
       const cand = M.buildView(state.view, state.stateRecs, state.countyRecs, 1e9).filter((w) => (!!w.libDestr || ((allUses || w.waterSupply) && (destroyed || !w.destruction))) && w.distanceMi != null).sort((a, b) => a.distanceMi - b.distanceMi);
-      if (cand.length) nearest = ` Nearest record: ${esc(cand[0].wcr || cand[0].permit || '')} at ${cand[0].approxLoc ? '≈' + fmt(cand[0].distanceMi, 1) + ' mi (section-level, approximate)' : fmt(cand[0].distanceMi, 2) + ' mi'} — widen the radius.`;
+      if (cand.length) nearest = ` Nearest record: ${esc(cand[0].wcr || cand[0].permit || '')} at ${distText(cand[0])} — widen the radius.`;
     }
     const nCounty = state.shown.filter((w) => w.group === 'county').length;
     const nNoLog = state.shown.filter((w) => w.methodKey === 'nolog').length;

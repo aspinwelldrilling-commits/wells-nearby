@@ -84,7 +84,11 @@ are processed offline, per area, and cached in the repo:
   `libraryOnly`, `apn` and the parcel centre, and the tile entry gets `lib` so the app adds them as county permits. Corridor
   mode: `--corridor "lat,lon;lat,lon;…" --buffer 0.6` (permits within 0.6 mi of the polyline); `--list-only` prints the
   permit list. Several permits/WCRs on one APN are paired one-to-one first (`match.js`), so none is hidden.
-  The tile `lib` entry carries the parcel situs address (`addr`), shown as the permit's Address. `tools/build_sd_oswcr.py`
+  The tile `lib` entry carries the parcel situs address (`addr`), shown as the permit's Address.
+  Placement can also carry `locSource` (or `llAccuracy`) and optional `locNote` / `approxLoc` (v40): the popup
+  "Loc. accuracy" line uses `locSource` instead of the generic "Parcel center (APN, assessor parcel)", and
+  `approxLoc` (or a locSource that contains "approximate") dashes the pin and marks the distance ≈. A longer
+  `locNote` is shown as "Location note" when it differs from locSource. Keep `addr` as the street address only. `tools/build_sd_oswcr.py`
   dedupes the SD state-WCR overlay against these library-only permits too (same permit-number rule as the GIS permits, plus the
   report must lie within 1 mi of the parcel centre), so a state report filed under one is not drawn as a second pin (v37).
   v38: a library-only permit has no work type, so an exact permit number (year + number) on the same APN merges even when

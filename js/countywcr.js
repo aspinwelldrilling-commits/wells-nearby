@@ -83,14 +83,22 @@
 
   /** County permit record for a well permit that is only in the DEH document library (opened after the county GIS
    *  permit layer ends in Aug 2020). Located at the parcel centre, like layer permits. */
-  function libRecord(permit, lat, lon, apn, firstDoc, origin, addr) {
+  function libRecord(permit, lat, lon, apn, firstDoc, origin, addr, lib) {
     const F = C.sources.county.fieldMap, raw = {};
     raw[F.permit] = permit; raw[F.apn] = apn || ''; raw[F.lat] = lat; raw[F.lon] = lon; raw[F.address] = addr || '';
     raw[F.dateEnded] = firstDoc ? Date.parse(firstDoc) : null; raw[F.recordType] = 'Well permit (DEH library only)';
     raw[F.status] = 'Not in county GIS layer (after Aug 2020)'; raw[F.wellUse] = '';
     const w = D.normalize(raw, F, origin, 'county');
-    w.libraryOnly = true; w.llAccuracy = 'Parcel center (APN, assessor parcel)';
+    w.libraryOnly = true;
+    const L = lib || {};
+    // locSource / llAccuracy from the County permit file (via the tile's lib entry). Fallback: exact parcel centre.
+    w.llAccuracy = L.llAccuracy || L.locSource || 'Parcel center (APN, assessor parcel)';
+    if (L.locNote) w.locNote = L.locNote;
+    if (L.approxLoc === true || L.approx === true) w.approxLoc = true;
+    else if (L.approxLoc !== false && L.approx !== false && /approx/i.test([w.llAccuracy, w.locNote].filter(Boolean).join(' '))) w.approxLoc = true;
     if (!w.address && addr) w.address = addr;
+    // If the note was temporarily stuffed on the Address line, drop it once locSource is present.
+    if (w.address && (L.locSource || L.llAccuracy || L.locNote)) w.address = String(w.address).replace(/\s*\(approximate:[^)]*\)\s*$/i, '').trim();
     return w;
   }
   /** Library-only permits cached in the loaded tiles within radiusMi (skipping permits already in `known`). */
@@ -99,7 +107,7 @@
     for (const [p, e] of Object.entries(INDEX || {})) {
       if (!e.lib || known.has(p)) continue;
       if (D.haversineMi(lat, lon, e.lib.lat, e.lib.lon) > radiusMi) continue;
-      out.push(libRecord(p, e.lib.lat, e.lib.lon, e.lib.apn, e.lib.firstDoc, { lat, lon }, e.lib.address || e.lib.addr));
+      out.push(libRecord(p, e.lib.lat, e.lib.lon, e.lib.apn, e.lib.firstDoc, { lat, lon }, e.lib.address || e.lib.addr, e.lib));
     }
     return out;
   }
