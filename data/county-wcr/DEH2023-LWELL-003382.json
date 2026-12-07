@@ -1,0 +1,66 @@
+{
+ "permit": "DEH2023-LWELL-003382",
+ "processed": "2026-12-07T08:01:35-08:00",
+ "version": 6,
+ "docs": [
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42088072",
+   "desc": "WCR Redacted",
+   "subtype": "Water Well Permit",
+   "scanned": "2026-10-26",
+   "kb": 1302
+  },
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=35734241",
+   "desc": "approved permit",
+   "subtype": "Water Well Permit",
+   "scanned": "2023-02-13",
+   "kb": 9121
+  },
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=41970535",
+   "desc": "Final Inspection",
+   "subtype": "Water Well Permit",
+   "scanned": "2026-09-14",
+   "kb": 3139
+  }
+ ],
+ "wcrPages": [
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42088072",
+   "page": 1,
+   "source": "ocr",
+   "nFields": 2
+  }
+ ],
+ "fields": {
+  "depthFt": {
+   "value": 400.0,
+   "conf": "medium",
+   "ocrConf": 96.555885,
+   "raw": "Total Depth of Boring 400",
+   "note": "total depth of boring (completed depth not read)",
+   "page": 1,
+   "source": "ocr"
+  },
+  "dateEnded": {
+   "value": "2023-02-28",
+   "conf": "high",
+   "ocrConf": 93.560669,
+   "page": 1,
+   "source": "ocr"
+  }
+ },
+ "bestDocUrl": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42088072",
+ "errors": [],
+ "bestDocPage": 1,
+ "status": "readable",
+ "area": "",
+ "lat": 33.078193,
+ "lon": -117.18041,
+ "apn": "264-042-53-00",
+ "libraryOnly": true,
+ "addr": "7150 CIRCA DE MEDIA, ESCONDIDO CA, 92029",
+ "locSource": "parcel whose situs matches the permit-paper address (paper APN retired or misread)",
+ "paperApn": "246-042-53-00"
+}
