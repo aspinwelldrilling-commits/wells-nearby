@@ -447,7 +447,10 @@
     },
     // Septic / sewer (js/septic.js). Only APNs, street number/name and coordinates are sent — never customer data.
     septic: {
-      // County DPW/DEHQ parcel sewer/septic designation (points, one per APN, 10-digit APN without dashes). CORS reflects origin.
+      // County DPW/DEHQ parcel sewer/septic designation (points, one per APN, 10-digit APN without dashes).
+      // Queried with ArcGIS JSONP first (js/septic.js getJson): the Azure gateway in front of geo.sandag.org has
+      // been seen to return 403 HTML with no CORS headers for a plain f=json fetch, which the browser logs as a
+      // cross-origin error. The same query with callback= / f=pjson gets through. No new hosts.
       wwUrl: 'https://geo.sandag.org/server/rest/services/Hosted/WW_Septic_Sewer_Public/FeatureServer/0/query',
       neighborM: 60,          // neighbors within ~200 ft of the site / tapped point
       timeoutMs: 20000,

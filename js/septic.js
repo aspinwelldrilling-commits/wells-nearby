@@ -15,15 +15,39 @@
   const $ = (id) => document.getElementById(id);
   const M_PER_FT = 1 / K.FT_PER_M;
 
-  async function getJson(url, params, timeoutMs = SC.timeoutMs) {
-    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), timeoutMs);
-    try {
-      const r = await fetch(url + '?' + new URLSearchParams(params), { signal: ctl.signal });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const j = await r.json();
-      if (j.error) throw new Error(j.error.message || 'server error');
-      return j;
-    } finally { clearTimeout(t); }
+  /** ArcGIS REST query that stays readable in the browser even when geo.sandag.org's
+   *  Azure gateway returns 403 HTML with no CORS headers (the browser then logs a
+   *  cross-origin error for a normal fetch). JSONP (`callback=`) is the documented
+   *  ArcGIS fallback and does not use CORS. A pjson fetch is the backup. This only
+   *  talks to the County / SANDAG URLs already in config — no new hosts, no customer data. */
+  function getJson(url, params, timeoutMs = SC.timeoutMs) {
+    const fmt = params.f || 'pjson';
+    const jsonp = () => new Promise((resolve, reject) => {
+      const cb = 'wnSep_' + Math.random().toString(36).slice(2);
+      const s = document.createElement('script');
+      const t = setTimeout(() => { cleanup(); reject(new Error('timeout')); }, timeoutMs);
+      function cleanup() {
+        clearTimeout(t);
+        try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+        if (s.parentNode) s.parentNode.removeChild(s);
+      }
+      window[cb] = (j) => { cleanup(); if (j && j.error) reject(new Error(j.error.message || 'server error')); else resolve(j); };
+      s.onerror = () => { cleanup(); reject(new Error('network')); };
+      s.src = url + '?' + new URLSearchParams(Object.assign({}, params, { f: fmt, callback: cb }));
+      (document.head || document.documentElement).appendChild(s);
+    });
+    const viaFetch = () => {
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), timeoutMs);
+      return fetch(url + '?' + new URLSearchParams(Object.assign({}, params, { f: fmt })), { signal: ctl.signal })
+        .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then((j) => { if (j && j.error) throw new Error(j.error.message || 'server error'); return j; })
+        .finally(() => clearTimeout(t));
+    };
+    // JSONP first for json/pjson (the septic lookup). Not for f=geojson: ArcGIS returns bare GeoJSON
+    // (no callback wrapper), which would be a script syntax error. Sewer mains / service areas stay on fetch.
+    const later = (fn) => new Promise((r) => setTimeout(r, 400)).then(fn);
+    if (fmt === 'geojson') return viaFetch().catch(() => later(viaFetch));
+    return jsonp().catch(() => later(jsonp)).catch(() => viaFetch());
   }
   // Re-layout the open popup after its content grew (not popup.update(): that re-runs a function content = new popup body)
   const refreshPopup = () => { const p = map._popup; if (p && map.hasLayer(p) && p._container) { p._updateLayout(); p._updatePosition(); p._adjustPan(); } };
@@ -33,9 +57,9 @@
   async function fetchStatus(apn, lat, lon) {
     const digits = K.apnDigits(apn).slice(0, 10);
     const fields = 'apn,sewer_septic_parcel_designation,septic_sewer_designation_confid';
-    const own = digits.length === 10 ? getJson(SC.wwUrl, { where: `apn='${digits}'`, outFields: fields, returnGeometry: 'false', f: 'json' }) : Promise.resolve({ features: [] });
+    const own = digits.length === 10 ? getJson(SC.wwUrl, { where: `apn='${digits}'`, outFields: fields, returnGeometry: 'false', f: 'pjson' }) : Promise.resolve({ features: [] });
     const nb = lat != null ? getJson(SC.wwUrl, { geometry: `${lon},${lat}`, geometryType: 'esriGeometryPoint', inSR: '4326', spatialRel: 'esriSpatialRelIntersects',
-      distance: String(SC.neighborM), units: 'esriSRUnit_Meter', outFields: fields, returnGeometry: 'false', resultRecordCount: '60', f: 'json' }) : Promise.resolve({ features: [] });
+      distance: String(SC.neighborM), units: 'esriSRUnit_Meter', outFields: fields, returnGeometry: 'false', resultRecordCount: '60', f: 'pjson' }) : Promise.resolve({ features: [] });
     const [o, n] = await Promise.all([own, nb]);
     const ownF = (o.features || [])[0];
     const counts = {};
@@ -100,7 +124,14 @@
     const stEl = box.querySelector('.sep-st'), rcEl = box.querySelector('.sep-rc');
     const saved = (iso) => `saved ${new Date(iso).toLocaleDateString()} (offline copy)`;
     const pStatus = fetchStatus(apn, ctx.lat, ctx.lon).then((st) => { stEl.innerHTML = statusHtml(st); refreshPopup(); return st; })
-      .catch(() => { stEl.innerHTML = cache && cache.status ? statusHtml(cache.status, saved(cache.status.checkedAt)) : '<div class="bad">Sewer/septic status unavailable (offline?).</div>'; refreshPopup(); return null; });
+      .catch(() => {
+        if (cache && cache.status) { stEl.innerHTML = statusHtml(cache.status, saved(cache.status.checkedAt)); refreshPopup(); return null; }
+        const src = (SC.wwUrl || '').replace(/\/query\/?$/, '');
+        stEl.innerHTML = `<div class="muted">Sewer/septic status could not be loaded right now.`
+          + (src ? ` <a href="${esc(src)}" target="_blank" rel="noopener">County sewer/septic layer</a>` : '')
+          + `</div>`;
+        refreshPopup(); return null;
+      });
     const pRecs = (ctx.apns && ctx.apns.length) || ctx.address ? fetchRecords(ctx).then((res) => { rcEl.innerHTML = recordsHtml(res); refreshPopup(); return res; })
       .catch(() => { rcEl.innerHTML = cache && cache.records ? recordsHtml(cache.records, saved(cache.records.checkedAt)) : '<div class="bad">Septic records unavailable (offline?).</div>'; refreshPopup(); return null; })
       : Promise.resolve((rcEl.innerHTML = '<div class="muted">No APN or address yet — septic records need one.</div>', null));

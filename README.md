@@ -145,7 +145,7 @@ are processed offline, per area, and cached in the repo:
   street name (`SITUS_ADDRESS` / `SITUS_STREET`, stored with the site at tagging time; the address search misses archive files).
   Merged by FileRecordId. "🏘 Neighbors on assessor page xxx-xxx" searches the book-page prefix and groups other parcels' files.
   Links open `LUEG_View`. The last result is saved with the site (`site.septic`) and shown offline.
-- **Status**: `WW_Septic_Sewer_Public` (geo.sandag.org, County DPW/DEHQ, data through May 2025; 10-digit APN) for the parcel +
+- **Status**: `WW_Septic_Sewer_Public` (geo.sandag.org, County DPW/DEHQ, data through May 2025; 10-digit APN; looked up with ArcGIS JSONP so a gateway 403 cannot surface as a CORS error in the popup) for the parcel +
   counts for parcels within 60 m, in plain words with the confidence level (1–6) and a screening-layer caveat.
 - **Map "🚽 Sewer" button** (top-left): service areas (LAFCO layer 51: Ramona / Olivenhain / Borrego MWD; County SD service areas)
   and public sewer mains (County SD gravity + force mains, City of SD) queried for the view from zoom 15. No public GIS exists for
