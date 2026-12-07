@@ -1,6 +1,6 @@
 {
  "permit": "DEH2022-LWELL-003296",
- "processed": "2026-11-30T08:03:14-08:00",
+ "processed": "2026-12-07T08:26:52-08:00",
  "version": 6,
  "docs": [
   {
@@ -34,23 +34,45 @@
  ],
  "wcrPages": [
   {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=35705698",
+   "page": 6,
+   "source": "ocr",
+   "nFields": 2
+  },
+  {
    "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=35612284",
    "page": 1,
    "source": "text",
    "nFields": 0
   }
  ],
- "fields": {},
- "bestDocUrl": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=35612284",
- "errors": [
-  "skipped large doc https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=35705698"
- ],
- "bestDocPage": 1,
+ "fields": {
+  "depthFt": {
+   "value": 800.0,
+   "conf": "low",
+   "ocrConf": 61.02681,
+   "raw": "TOTAL DEPTH OF BORING 800",
+   "note": "total depth of boring (completed depth not read)",
+   "page": 6,
+   "source": "ocr"
+  },
+  "gpm": {
+   "value": 2.0,
+   "conf": "low",
+   "ocrConf": 45.958134,
+   "raw": "ESTIMATED YIELD - 2. = (GPM",
+   "page": 6,
+   "source": "ocr"
+  }
+ },
+ "bestDocUrl": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=35705698",
+ "errors": [],
+ "bestDocPage": 6,
  "status": "unreadable",
  "area": "",
+ "lat": 33.054582,
+ "lon": -116.74852,
  "apn": "286-111-20-00",
  "libraryOnly": true,
- "addr": "0 LITTLE PAGE ROAD, RAMONA 92065",
- "lat": 33.054582,
- "lon": -116.74852
+ "addr": "0 LITTLE PAGE ROAD, RAMONA 92065"
 }
