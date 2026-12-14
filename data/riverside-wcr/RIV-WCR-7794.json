@@ -1,0 +1,51 @@
+{
+ "permit": "RIV-WCR-7794",
+ "processed": "2026-12-14T08:09:24-08:00",
+ "version": 1,
+ "county": "riverside",
+ "apn": "572-110-016",
+ "address": "52135 Wheeler Dr",
+ "city": "Anza",
+ "docs": [
+  {
+   "url": "https://weblink.rivcoeh.org/LFAPI/OpenDoc/7794",
+   "desc": "WCR_Path OpenDoc",
+   "subtype": "Well Completion Report",
+   "scanned": "",
+   "kb": 969
+  }
+ ],
+ "wcrPages": [
+  {
+   "url": "https://weblink.rivcoeh.org/LFAPI/OpenDoc/7794",
+   "page": 1,
+   "source": "ocr",
+   "nFields": 1
+  }
+ ],
+ "fields": {
+  "swlFt": {
+   "value": 2.0,
+   "conf": "high",
+   "ocrConf": 89.134354,
+   "raw": "Standing level after well completion 2 ft",
+   "page": 1,
+   "source": "ocr"
+  }
+ },
+ "bestDocUrl": "https://weblink.rivcoeh.org/LFAPI/OpenDoc/7794",
+ "errors": [],
+ "area": "hemet",
+ "lat": 33.568993446000036,
+ "lon": -116.75014769799998,
+ "permitPath": "https://weblink.rivcoeh.org/LFAPI/OpenDoc/3914",
+ "wcrPath": "https://weblink.rivcoeh.org/LFAPI/OpenDoc/7794",
+ "serviceType": "New Construction",
+ "wellType": "Individual",
+ "statusCounty": null,
+ "permitFallback": true,
+ "permitDisplay": "No permit #",
+ "legacyPermit": "10090",
+ "bestDocPage": 1,
+ "status": "partial"
+}

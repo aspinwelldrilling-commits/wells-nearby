@@ -1,0 +1,52 @@
+{
+ "permit": "RIV-WCR-10897",
+ "processed": "2026-12-14T08:09:07-08:00",
+ "version": 1,
+ "county": "riverside",
+ "apn": null,
+ "address": null,
+ "city": "Meadowbrook",
+ "docs": [
+  {
+   "url": "https://weblink.rivcoeh.org/LFAPI/OpenDoc/10897",
+   "desc": "WCR_Path OpenDoc",
+   "subtype": "Well Completion Report",
+   "scanned": "",
+   "kb": 955
+  }
+ ],
+ "wcrPages": [
+  {
+   "url": "https://weblink.rivcoeh.org/LFAPI/OpenDoc/10897",
+   "page": 1,
+   "source": "ocr",
+   "nFields": 1
+  }
+ ],
+ "fields": {
+  "depthFt": {
+   "value": 204.0,
+   "conf": "low",
+   "ocrConf": 0.0,
+   "raw": "WELL LOG: Total depth204",
+   "note": "total depth (completed depth not read)",
+   "page": 1,
+   "source": "ocr"
+  }
+ },
+ "bestDocUrl": "https://weblink.rivcoeh.org/LFAPI/OpenDoc/10897",
+ "errors": [],
+ "area": "murrieta",
+ "lat": 33.71761018900003,
+ "lon": -117.28490714499998,
+ "permitPath": "https://weblink.rivcoeh.org/LFAPI/OpenDoc/9378",
+ "wcrPath": "https://weblink.rivcoeh.org/LFAPI/OpenDoc/10897",
+ "serviceType": "New Construction",
+ "wellType": "Individual",
+ "statusCounty": null,
+ "permitFallback": true,
+ "permitDisplay": "No permit #",
+ "legacyPermit": "13004",
+ "bestDocPage": 1,
+ "status": "unreadable"
+}

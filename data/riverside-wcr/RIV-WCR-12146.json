@@ -1,0 +1,68 @@
+{
+ "permit": "RIV-WCR-12146",
+ "processed": "2026-12-14T08:09:07-08:00",
+ "version": 1,
+ "county": "riverside",
+ "apn": null,
+ "address": "27240 Jarvis St",
+ "city": "Meadowbrook",
+ "docs": [
+  {
+   "url": "https://weblink.rivcoeh.org/LFAPI/OpenDoc/12146",
+   "desc": "WCR_Path OpenDoc",
+   "subtype": "Well Completion Report",
+   "scanned": "",
+   "kb": 1032
+  }
+ ],
+ "wcrPages": [
+  {
+   "url": "https://weblink.rivcoeh.org/LFAPI/OpenDoc/12146",
+   "page": 1,
+   "source": "ocr",
+   "nFields": 3
+  }
+ ],
+ "fields": {
+  "depthFt": {
+   "value": 100.0,
+   "conf": "low",
+   "ocrConf": 66.668976,
+   "raw": "(12) WELL LOG: Total depth 100,",
+   "note": "total depth (completed depth not read)",
+   "page": 1,
+   "source": "ocr"
+  },
+  "swlFt": {
+   "value": 10.0,
+   "conf": "high",
+   "ocrConf": 95.455315,
+   "raw": "Standing level after well completion 10 ft",
+   "page": 1,
+   "source": "ocr"
+  },
+  "gpm": {
+   "value": 4.0,
+   "conf": "high",
+   "ocrConf": 96.964684,
+   "raw": "Discharge. 4 gal/min",
+   "page": 1,
+   "source": "ocr"
+  }
+ },
+ "bestDocUrl": "https://weblink.rivcoeh.org/LFAPI/OpenDoc/12146",
+ "errors": [],
+ "area": "murrieta",
+ "lat": 33.72441126900003,
+ "lon": -117.28580542499998,
+ "permitPath": "https://weblink.rivcoeh.org/LFAPI/OpenDoc/11378",
+ "wcrPath": "https://weblink.rivcoeh.org/LFAPI/OpenDoc/12146",
+ "serviceType": "New Construction",
+ "wellType": "Individual",
+ "statusCounty": null,
+ "permitFallback": true,
+ "permitDisplay": "No permit #",
+ "legacyPermit": "14006",
+ "bestDocPage": 1,
+ "status": "partial"
+}
