@@ -1,8 +1,22 @@
 {
  "permit": "DEH2025-LWELL-003819",
- "processed": "2026-11-02T16:16:04-08:00",
+ "processed": "2026-12-21T07:51:24-08:00",
  "version": 6,
  "docs": [
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42234396",
+   "desc": "WCR Redacted",
+   "subtype": "Water Well Permit",
+   "scanned": "2026-12-18",
+   "kb": 283
+  },
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42234355",
+   "desc": "Inspection Report",
+   "subtype": "Water Well Permit",
+   "scanned": "2026-12-18",
+   "kb": 3842
+  },
   {
    "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=40715579",
    "desc": "Approved Permit",
@@ -11,11 +25,66 @@
    "kb": 1215
   }
  ],
- "wcrPages": [],
- "fields": {},
- "bestDocUrl": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=40715579",
+ "wcrPages": [
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42234396",
+   "page": 1,
+   "source": "ocr",
+   "nFields": 5
+  }
+ ],
+ "fields": {
+  "depthFt": {
+   "value": 970.0,
+   "conf": "high",
+   "ocrConf": 95.359344,
+   "raw": "Total Depth of Completed Well: 970",
+   "page": 1,
+   "source": "ocr"
+  },
+  "gpm": {
+   "value": 6.0,
+   "conf": "high",
+   "ocrConf": 90.978981,
+   "raw": "Estimated Yield*: 6(GPM",
+   "page": 1,
+   "source": "ocr"
+  },
+  "swlFt": {
+   "value": 100.0,
+   "conf": "high",
+   "ocrConf": 95.087891,
+   "raw": "Water Level: 100 (feet",
+   "page": 1,
+   "source": "ocr"
+  },
+  "method": {
+   "value": "Downhole Hammer",
+   "conf": "high",
+   "ocrConf": 95.623047,
+   "raw": "Drilling Method: Downhole Hammer Drilling Fluid: Air",
+   "page": 1,
+   "source": "ocr"
+  },
+  "fluid": {
+   "value": "Air",
+   "conf": "high",
+   "ocrConf": 92.388268,
+   "page": 1,
+   "source": "ocr"
+  },
+  "dateEnded": {
+   "value": "2025-08-15",
+   "conf": "high",
+   "ocrConf": 95.990738,
+   "page": 1,
+   "source": "ocr"
+  }
+ },
+ "bestDocUrl": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42234396",
  "errors": [],
- "status": "no_wcr",
+ "bestDocPage": 1,
+ "status": "readable",
  "area": "",
  "lat": 32.731538,
  "lon": -116.82302,
