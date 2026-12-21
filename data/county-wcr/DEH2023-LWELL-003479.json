@@ -1,0 +1,75 @@
+{
+ "permit": "DEH2023-LWELL-003479",
+ "processed": "2026-12-21T07:56:58-08:00",
+ "version": 6,
+ "docs": [
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=41948389",
+   "desc": "WCR Redacted",
+   "subtype": "Water Well Permit",
+   "scanned": "2026-09-04",
+   "kb": 4451
+  },
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=35659350",
+   "desc": "approved permit",
+   "subtype": "Water Well Permit",
+   "scanned": "2023-08-18",
+   "kb": 8917
+  },
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=41948390",
+   "desc": "Final Inspection",
+   "subtype": "Water Well Permit",
+   "scanned": "2026-09-04",
+   "kb": 157
+  }
+ ],
+ "wcrPages": [
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=41948389",
+   "page": 1,
+   "source": "ocr",
+   "nFields": 3
+  }
+ ],
+ "fields": {
+  "depthFt": {
+   "value": 700.0,
+   "conf": "high",
+   "ocrConf": 96.764717,
+   "raw": "Total Depth of Completed Well 700",
+   "page": 1,
+   "source": "ocr"
+  },
+  "gpm": {
+   "value": 25.0,
+   "conf": "high",
+   "ocrConf": 96.266144,
+   "raw": "Estimated Yield * 25 (GPM",
+   "page": 1,
+   "source": "ocr"
+  },
+  "dateEnded": {
+   "value": "2023-10-09",
+   "conf": "high",
+   "ocrConf": 92.823624,
+   "page": 1,
+   "source": "ocr"
+  }
+ },
+ "bestDocUrl": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=41948389",
+ "errors": [],
+ "bestDocPage": 1,
+ "status": "readable",
+ "area": "",
+ "lat": 33.248853,
+ "lon": -116.991799,
+ "apn": "188-223-15-00",
+ "libraryOnly": true,
+ "addr": "15674 VIKING GROVE LANE, VALLEY CENTER, CA 92082",
+ "locSource": "Approximate: parcel from an owner-name match; the house number differs",
+ "paperApn": "188-233-15-00",
+ "locNote": "The permit APN 188-233-15-00 is retired. The permit says 15674 Viking Grove Ln; the only Viking Grove Ln parcel owned by Mohamad Alahmad (permit owner Mo Alahmad) is 188-223-15-00 at 15676 Viking Grove Ln.",
+ "approxLoc": true
+}
