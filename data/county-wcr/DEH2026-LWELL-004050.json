@@ -1,0 +1,103 @@
+{
+ "permit": "DEH2026-LWELL-004050",
+ "processed": "2026-12-21T07:52:23-08:00",
+ "version": 6,
+ "docs": [
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42234987",
+   "desc": "WCR Redacted",
+   "subtype": "Water Well Permit",
+   "scanned": "2026-12-18",
+   "kb": 272
+  },
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42234961",
+   "desc": "Inspection Report",
+   "subtype": "Water Well Permit",
+   "scanned": "2026-12-18",
+   "kb": 4397
+  },
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42226020",
+   "desc": "Approved Permit",
+   "subtype": "Water Well Permit",
+   "scanned": "2026-12-16",
+   "kb": 11510
+  }
+ ],
+ "wcrPages": [
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42234987",
+   "page": 1,
+   "source": "ocr",
+   "nFields": 5
+  }
+ ],
+ "fields": {
+  "depthFt": {
+   "value": 1210.0,
+   "conf": "high",
+   "ocrConf": 95.072968,
+   "raw": "Total Depth of Completed Well: 1210",
+   "page": 1,
+   "source": "ocr"
+  },
+  "gpm": {
+   "value": 5.0,
+   "conf": "high",
+   "ocrConf": 91.742783,
+   "raw": "Estimated Yield*: 5(GPM",
+   "page": 1,
+   "source": "ocr"
+  },
+  "swlFt": {
+   "value": 250.0,
+   "conf": "high",
+   "ocrConf": 92.721375,
+   "raw": "Water Level: 250 (feet",
+   "page": 1,
+   "source": "ocr"
+  },
+  "method": {
+   "value": "Downhole Hammer",
+   "conf": "high",
+   "ocrConf": 95.623047,
+   "raw": "Drilling Method: Downhole Hammer Drilling Fluid: Air",
+   "page": 1,
+   "source": "ocr"
+  },
+  "fluid": {
+   "value": "Air",
+   "conf": "high",
+   "ocrConf": 92.388268,
+   "page": 1,
+   "source": "ocr"
+  },
+  "dateEnded": {
+   "value": "2026-12-08",
+   "conf": "high",
+   "ocrConf": 95.914215,
+   "page": 1,
+   "source": "ocr"
+  },
+  "gps": {
+   "lat": 32.71421,
+   "lon": -116.80155,
+   "conf": "high",
+   "page": 1,
+   "source": "ocr"
+  }
+ },
+ "bestDocUrl": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42234987",
+ "errors": [],
+ "bestDocPage": 1,
+ "status": "readable",
+ "area": "",
+ "lat": 32.713981,
+ "lon": -116.802657,
+ "apn": "599-100-42-00",
+ "libraryOnly": true,
+ "addr": "2842 TUCKER TRAIL, JAMUL, CA 91935",
+ "locSource": "Parcel center (APN 599-100-42-00 on the inspection report; parcel address 2842 Tucker Trl and owner Fanning match the permit; the permit paper's APN 599-100-43-00 is the neighboring parcel at 2851 Tucker Trl)",
+ "paperApn": "599-100-43-00"
+}
