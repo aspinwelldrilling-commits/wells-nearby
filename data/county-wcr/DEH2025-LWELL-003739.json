@@ -1,8 +1,15 @@
 {
  "permit": "DEH2025-LWELL-003739",
- "processed": "2026-11-02T15:16:31-08:00",
+ "processed": "2026-12-28T07:45:32-08:00",
  "version": 6,
  "docs": [
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42242089",
+   "desc": "WCR Redacted",
+   "subtype": "Water Well Permit",
+   "scanned": "2026-12-22",
+   "kb": 1450
+  },
   {
    "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=40160890",
    "desc": "Email",
@@ -16,13 +23,53 @@
    "subtype": "Water Well Permit",
    "scanned": "2025-03-17",
    "kb": 1645
+  },
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42242087",
+   "desc": "Final Inspection",
+   "subtype": "Water Well Permit",
+   "scanned": "2026-12-22",
+   "kb": 92
   }
  ],
- "wcrPages": [],
- "fields": {},
- "bestDocUrl": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=40160890",
+ "wcrPages": [
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42242089",
+   "page": 1,
+   "source": "ocr",
+   "nFields": 3
+  }
+ ],
+ "fields": {
+  "depthFt": {
+   "value": 1710.0,
+   "conf": "medium",
+   "ocrConf": 96.252823,
+   "raw": "Total Depth of Boring: 1710",
+   "note": "total depth of boring (completed depth not read)",
+   "page": 1,
+   "source": "ocr"
+  },
+  "method": {
+   "value": "Downhole Rotary",
+   "conf": "high",
+   "ocrConf": 96.414047,
+   "raw": "Drilling Method: Downhole Rotary Drilling Fluid: Depth",
+   "page": 1,
+   "source": "ocr"
+  },
+  "dateEnded": {
+   "value": "2025-06-27",
+   "conf": "high",
+   "ocrConf": 96.60582,
+   "page": 1,
+   "source": "ocr"
+  }
+ },
+ "bestDocUrl": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42242089",
  "errors": [],
- "status": "no_wcr",
+ "bestDocPage": 1,
+ "status": "readable",
  "area": "",
  "lat": 33.239112,
  "lon": -117.032166,

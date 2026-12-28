@@ -1,8 +1,22 @@
 {
  "permit": "DEH2024-LWELL-003616",
- "processed": "2026-11-02T14:27:44-08:00",
+ "processed": "2026-12-28T07:45:32-08:00",
  "version": 6,
  "docs": [
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42241881",
+   "desc": "WCR Redacted",
+   "subtype": "Water Well Permit",
+   "scanned": "2026-12-22",
+   "kb": 1794
+  },
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42241879",
+   "desc": "WCR",
+   "subtype": "Water Well Permit",
+   "scanned": "2026-12-22",
+   "kb": 247
+  },
   {
    "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=35697246",
    "desc": "Approved Permit",
@@ -11,11 +25,66 @@
    "kb": 1666
   }
  ],
- "wcrPages": [],
- "fields": {},
- "bestDocUrl": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=35697246",
+ "wcrPages": [
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42241881",
+   "page": 1,
+   "source": "ocr",
+   "nFields": 5
+  }
+ ],
+ "fields": {
+  "depthFt": {
+   "value": 885.0,
+   "conf": "high",
+   "ocrConf": 88.890053,
+   "raw": "Total Depth of Completed Well: 885",
+   "page": 1,
+   "source": "ocr"
+  },
+  "gpm": {
+   "value": 60.0,
+   "conf": "low",
+   "ocrConf": 0.0,
+   "raw": "Estimated Yield*: 60 (GPM",
+   "page": 1,
+   "source": "ocr"
+  },
+  "swlFt": {
+   "value": 176.0,
+   "conf": "high",
+   "ocrConf": 86.783615,
+   "raw": "Water Level: 176 (feet",
+   "page": 1,
+   "source": "ocr"
+  },
+  "method": {
+   "value": "Downhole Rotary",
+   "conf": "high",
+   "ocrConf": 96.435966,
+   "raw": "Drilling Method: Downhole Rotary Drilling Fluid: Depth",
+   "page": 1,
+   "source": "ocr"
+  },
+  "dateEnded": {
+   "value": "2024-09-17",
+   "conf": "high",
+   "ocrConf": 95.028229,
+   "page": 1,
+   "source": "ocr"
+  },
+  "gps": {
+   "lat": 33.363241,
+   "lon": -117.178966,
+   "conf": "low",
+   "page": 1,
+   "source": "ocr"
+  }
+ },
+ "bestDocUrl": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=42241881",
  "errors": [],
- "status": "no_wcr",
+ "bestDocPage": 1,
+ "status": "readable",
  "area": "",
  "lat": 33.363057,
  "lon": -117.178713,
