@@ -1,0 +1,86 @@
+{
+ "permit": "DEH2023-LWELL-003458",
+ "processed": "2026-12-28T07:51:17-08:00",
+ "version": 6,
+ "docs": [
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=39957393",
+   "desc": "WCR Redacted",
+   "subtype": "Water Well Permit",
+   "scanned": "2025-01-30",
+   "kb": 13626
+  },
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=35654551",
+   "desc": "UPDATED LOCATION",
+   "subtype": "Water Well Permit",
+   "scanned": "2023-08-15",
+   "kb": 1377
+  }
+ ],
+ "wcrPages": [
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=39957393",
+   "page": 6,
+   "source": "ocr",
+   "nFields": 4
+  },
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=39957393",
+   "page": 7,
+   "source": "ocr",
+   "nFields": 0
+  }
+ ],
+ "fields": {
+  "depthFt": {
+   "value": 800.0,
+   "conf": "high",
+   "ocrConf": 90.012268,
+   "raw": "Total Depth of Completed Well 800",
+   "page": 6,
+   "source": "ocr"
+  },
+  "swlFt": {
+   "value": 700.0,
+   "conf": "high",
+   "ocrConf": 96.720589,
+   "raw": "Water Level 700 (Feet",
+   "page": 6,
+   "source": "ocr"
+  },
+  "method": {
+   "value": "Direct Rotary",
+   "conf": "medium",
+   "ocrConf": 57.233757,
+   "raw": "Drilling Method Direct Rotary Drilling Fluid Other",
+   "page": 6,
+   "source": "ocr"
+  },
+  "dateEnded": {
+   "value": "2023-09-25",
+   "conf": "low",
+   "ocrConf": 32.022324,
+   "page": 6,
+   "source": "ocr"
+  },
+  "gps": {
+   "lat": 32.555711,
+   "lon": -116.918421,
+   "conf": "high",
+   "page": 6,
+   "source": "ocr"
+  }
+ },
+ "bestDocUrl": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=39957393",
+ "errors": [],
+ "bestDocPage": 6,
+ "status": "readable",
+ "area": "",
+ "lat": 32.555397,
+ "lon": -116.917863,
+ "apn": "648-072-21-00",
+ "addr": "0 SIEMPRE VIVA RD, SAN DIEGO, CA 92154",
+ "libraryOnly": true,
+ "locSource": "wcr-gps"
+}

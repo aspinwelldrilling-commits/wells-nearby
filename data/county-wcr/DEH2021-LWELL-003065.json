@@ -1,0 +1,83 @@
+{
+ "permit": "DEH2021-LWELL-003065",
+ "processed": "2026-12-28T07:51:28-08:00",
+ "version": 6,
+ "docs": [
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=41059421",
+   "desc": "WCR redacted",
+   "subtype": "Water Well Permit",
+   "scanned": "2025-11-04",
+   "kb": 54
+  },
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=35544438",
+   "desc": "approved permit",
+   "subtype": "Water Well Permit",
+   "scanned": "2021-12-15",
+   "kb": 5015
+  }
+ ],
+ "wcrPages": [
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=41059421",
+   "page": 1,
+   "source": "ocr",
+   "nFields": 4
+  },
+  {
+   "url": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=41059421",
+   "page": 2,
+   "source": "ocr",
+   "nFields": 0
+  }
+ ],
+ "fields": {
+  "depthFt": {
+   "value": 506.0,
+   "conf": "low",
+   "ocrConf": 74.985573,
+   "raw": "Total Depth of Boring 506",
+   "note": "total depth of boring (completed depth not read)",
+   "page": 1,
+   "source": "ocr"
+  },
+  "gpm": {
+   "value": 25.0,
+   "conf": "high",
+   "ocrConf": 93.789749,
+   "raw": "Estimated Yield* 25 (GPM",
+   "page": 1,
+   "source": "ocr"
+  },
+  "method": {
+   "value": "Downhole Hammer",
+   "conf": "medium",
+   "ocrConf": 79.687531,
+   "raw": "Drilling Method Downhole Hammer Drilling Fluid ",
+   "page": 1,
+   "source": "ocr"
+  },
+  "dateEnded": {
+   "value": "2022-01-18",
+   "conf": "medium",
+   "ocrConf": 73.200241,
+   "page": 1,
+   "source": "ocr"
+  }
+ },
+ "bestDocUrl": "https://file.sandiegocounty.gov/LUEG/LUEG_View?FileRecordId=41059421",
+ "errors": [],
+ "bestDocPage": 1,
+ "status": "partial",
+ "area": "",
+ "lat": 32.832133,
+ "lon": -117.010141,
+ "apn": "383-500-21-00",
+ "addr": "0 MARROKAL LANE, SANTEE, CA 92071",
+ "libraryOnly": true,
+ "approxLoc": true,
+ "locSource": "subdivided-parcel",
+ "paperApn": "383-112-33-00",
+ "locNote": "Paper APN 383-112-33 retired and subdivided along Marrokal Ln; pin is approximate."
+}
