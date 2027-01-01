@@ -7,6 +7,7 @@
  *    release's metadata service.
  *  - USDA NAIP (1 m / 60 cm aerial photos) per year, served for California by CDFW (gis.wildlife.ca.gov ImageServer, one
  *    service per year, exportImage per 256 px tile).
+ *  - 2024 NAIP (60 cm) comes from USDA FPAC's national ImageServer, filtered to 2024 with mosaicRule.
  *  - San Diego County historical aerials (COSDBaseMap_Imagery_Historical MapServer, gis-public.sandiegocounty.gov): a
  *    dynamic (non-cached) service, so each 256 px tile is an /export?layers=show:<group id> request. Years: 1995 B&W,
  *    1997/2000/2002 colour infrared, 2004/2006/2008/2011 true colour. Tiles are limited to the service extent; outside it
@@ -22,7 +23,13 @@
   const WB = 'https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/';
   const WB_TILE = WB + 'WMTS/1.0.0/default028mm/MapServer/tile/{r}/{z}/{y}/{x}';
   const NAIP = 'https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_{year}/ImageServer';
-  const NAIP_YEARS = [2005, 2009, 2010, 2012, 2014, 2016, 2018, 2020, 2022];   // natural-colour years CDFW serves (verified at Ramona)
+  const NAIP_2024 = 'https://apps.geo.fpac.usda.gov/geo-imagery/rest/services/naip/conus_naip/ImageServer';
+  // Zoomed-out views use state overviews, which have no year. All dated California imagery in this service is 2024.
+  // Global overviews and other states' overviews are excluded because they can contain other years.
+  const naip2024Params = (where) => '&bandIds=0,1,2&mosaicRule=' + encodeURIComponent(JSON.stringify({ where }));
+  const NAIP_2024_PARAMS = naip2024Params('year_ts=2024');
+  const NAIP_2024_WIDE_PARAMS = naip2024Params("year_ts=2024 OR (year_ts IS NULL AND ST='CA' AND Name LIKE 'Ov_%')");
+  const NAIP_YEARS = [2005, 2009, 2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024];   // natural-colour years (verified at Ramona)
   const SDH = 'https://gis-public.sandiegocounty.gov/arcgis/rest/services/COSDBaseMap_Imagery_Historical/MapServer';
   // year -> group layer id in the service (checked against ?f=json), and kind of photo
   const SD_YEARS = [[1995, 85, 'bw'], [1997, 82, 'cir'], [2000, 79, 'cir'], [2002, 76, 'cir'], [2004, 66, 'tc'], [2006, 61, 'tc'], [2008, 56, 'tc'], [2011, 28, 'tc']];
@@ -35,7 +42,7 @@
     getTileUrl(c) {
       const z = this._getZoomForUrl(), s = 2 * Math.PI * 6378137 / Math.pow(2, z), o = Math.PI * 6378137;
       const x0 = c.x * s - o, y1 = o - c.y * s;
-      return `${this._base}/exportImage?bbox=${x0.toFixed(2)},${(y1 - s).toFixed(2)},${(x0 + s).toFixed(2)},${y1.toFixed(2)}&bboxSR=3857&imageSR=3857&size=256,256&format=jpg&f=image`;
+      return `${this._base}/exportImage?bbox=${x0.toFixed(2)},${(y1 - s).toFixed(2)},${(x0 + s).toFixed(2)},${y1.toFixed(2)}&bboxSR=3857&imageSR=3857&size=256,256&format=jpg&f=image${this._base === NAIP_2024 ? (z < 15 ? NAIP_2024_WIDE_PARAMS : NAIP_2024_PARAMS) : ''}`;
     },
   });
   const SdLayer = L.TileLayer.extend({
@@ -48,10 +55,10 @@
   const sdKind = (k) => (k === 'bw' ? ' (B&W)' : k === 'cir' ? ' (color infrared)' : '');
   const SD_MINZ = 15;   // the service hides the photos above 1:36,112 scale (zoom 14 tiles come back blank)
   const sdOutside = () => !SD_BOUNDS.contains(map.getCenter());
-  function naipUrl(year) { return NAIP.replace('{year}', year); }
+  function naipUrl(year) { return year === 2024 ? NAIP_2024 : NAIP.replace('{year}', year); }
   function makeLayer(it, pane) {
     if (it.src === 'naip') {
-      const l = new NaipLayer('', { pane, maxZoom: 19, maxNativeZoom: 18, minZoom: 8, crossOrigin: 'anonymous', attribution: `NAIP ${it.year} aerial: USDA FSA, via CA Dept. of Fish &amp; Wildlife` });
+      const l = new NaipLayer('', { pane, maxZoom: 19, maxNativeZoom: 18, minZoom: 8, crossOrigin: 'anonymous', attribution: it.year === 2024 ? 'NAIP 2024 aerial: USDA' : `NAIP ${it.year} aerial: USDA FSA, via CA Dept. of Fish &amp; Wildlife` });
       l._base = naipUrl(it.year); return l;
     }
     if (it.src === 'sd') {
@@ -116,6 +123,7 @@
   const metaCache = new Map();
   function metaFor(it) {
     if (it.src === 'sd') return Promise.resolve(sdOutside() ? 'No County imagery for this year here (San Diego County only)' : map.getZoom() < SD_MINZ ? 'Zoom in closer to see County imagery' : `San Diego County ${it.year} aerial${it.kind === 'cir' ? ' · color infrared: plants look red' : it.kind === 'bw' ? ' · black & white' : ''}`);
+    if (it.src === 'naip' && it.year === 2024) return Promise.resolve('USDA NAIP 2024 aerial photo (2 ft) · USDA service');
     if (it.src === 'naip') return Promise.resolve(`USDA NAIP ${it.year} aerial photo (1 m or better) · CA Dept. of Fish & Wildlife service`);
     if (!it.meta) return Promise.resolve('');
     const z = Math.round(map.getZoom()), lid = Math.max(0, Math.min(13, 23 - z)), c = map.getCenter();
@@ -223,7 +231,7 @@
     if (it.src === 'wb') return { tpl: WB_TILE.replace('{r}', it.r), credit: `Imagery: Esri World Imagery Wayback ${it.date} (archived release; Maxar, Earthstar Geographics).`, maxZ: 19 };
     if (it.src === 'sd') return { tpl: (z, y, x) => SdLayer.prototype.getTileUrl.call({ _lid: it.lid, _getZoomForUrl: () => z }, { x, y }), credit: `Imagery: San Diego County ${it.year} aerial${sdKind(it.kind)}.`, maxZ: 19 };
     const base = naipUrl(it.year);
-    return { tpl: (z, y, x) => NaipLayer.prototype.getTileUrl.call({ _base: base, _getZoomForUrl: () => z }, { x, y }), credit: `Imagery: USDA NAIP ${it.year} aerial (via CA Dept. of Fish & Wildlife).`, maxZ: 18 };
+    return { tpl: (z, y, x) => NaipLayer.prototype.getTileUrl.call({ _base: base, _getZoomForUrl: () => z }, { x, y }), credit: it.year === 2024 ? 'Imagery: USDA NAIP 2024 aerial.' : `Imagery: USDA NAIP ${it.year} aerial (via CA Dept. of Fish & Wildlife).`, maxZ: 18 };
   }
   window.WellsHistory = { exportSource, state: st, items, loadConfig, walkChanges, get changed() { return changed; }, render, NAIP_YEARS, SD_YEARS };
 })();

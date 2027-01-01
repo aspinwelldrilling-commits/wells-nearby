@@ -69,11 +69,12 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     shot(pg, 'history-wayback-2014.png')
     ex = pg.evaluate('() => { const e = WellsHistory.exportSource(); return e && { t: typeof e.tpl, c: e.credit }; }')
     check(ex and 'Wayback 2014' in ex['c'], f'plot plan export follows history: {ex}')
-    years = pg.evaluate('WellsHistory.NAIP_YEARS') if a.all_naip else [2005, 2012, 2022]
+    years = pg.evaluate('WellsHistory.NAIP_YEARS') if a.all_naip else [2005, 2012, 2022, 2024]
     ok_years = []
     for y in years:
         lbl = select(pg, f'(x) => x.id === "naip{y}"'); s = wait_tiles(pg, 'histA')
-        good = s['ok'] >= 2 and 'NAIP_' + str(y) in s['src']; check(good, f'NAIP {y} loads non-blank tiles {s["ok"]}/{s["n"]}')
+        source_ok = ('apps.geo.fpac.usda.gov/geo-imagery/rest/services/naip/conus_naip/ImageServer' in s['src'] and 'year_ts%3D2024' in s['src']) if y == 2024 else 'NAIP_' + str(y) in s['src']
+        good = s['ok'] >= 2 and source_ok; check(good, f'NAIP {y} loads non-blank tiles {s["ok"]}/{s["n"]}')
         if good: ok_years.append(y)
         if y == 2005: shot(pg, 'history-naip-2005.png')
     print('NAIP years OK here:', ok_years)
@@ -127,7 +128,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
         check(r['tiles'] > 0 and r['ok'] >= r['tiles'] * 0.9 and ('2005' in r['credit'] if want == 'naip2005' else '2014' in r['credit']), f'plot plan export with {want}: {r["ok"]}/{r["tiles"]} tiles, canvas exportable, credit {r["credit"]!r}')
     pg.locator('.hb-x').tap(); pg.wait_for_timeout(300)
     check(not pg.is_visible('.hist-bar') and pg.evaluate('() => !WellsHistory.exportSource()'), 'closing history: bar hidden, export back to current imagery')
-    img_hosts = [u for u in reqs if 'wayback' in u or 'wildlife.ca.gov' in u or 'metadata.maptiles' in u]
+    img_hosts = [u for u in reqs if 'wayback' in u or 'wildlife.ca.gov' in u or 'apps.geo.fpac.usda.gov' in u or 'metadata.maptiles' in u]
     leak = [u for u in img_hosts if any(k in u.lower() for k in ('apn', 'job', 'site', 'address', 'name='))]
     check(img_hosts and not leak, f'{len(img_hosts)} imagery requests, none carry app data')
     check(not errs, f'0 page errors {errs[:3]}')
